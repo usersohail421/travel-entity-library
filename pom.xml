@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- CHANGE 1: Use correct Spring Boot version (4.0.2 doesn't exist!) -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.0</version>  <!-- Changed from 4.0.2 -->
+		<relativePath/>
+	</parent>
+
+	<!-- CHANGE 2: Better naming convention -->
+	<groupId>com.travelplanner</groupId>
+	<artifactId>entity-library</artifactId>  <!-- kebab-case is standard -->
+	<version>1.0.0</version>  <!-- Changed from 0.0.1-SNAPSHOT -->
+	<packaging>jar</packaging>  <!-- Explicitly state it's a JAR -->
+
+	<name>Travel Planner Entity Library</name>
+	<description>Shared entity library for Travel Planner project</description>
+
+	<properties>
+		<java.version>17</java.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+	</properties>
+
+	<dependencies>
+		<!-- CHANGE 3: Use 'provided' scope for dependencies -->
+		<!-- This means consuming projects will provide these dependencies -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+			<scope>provided</scope>  <!-- IMPORTANT! -->
+		</dependency>
+
+		<!-- CHANGE 4: Remove webmvc - entities don't need web features -->
+		<!-- <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency> -->
+
+		<!-- CHANGE 5: Keep Lombok, but mark as optional -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- CHANGE 6: MySQL connector as provided (consuming app will provide) -->
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- CHANGE 7: Validation API (for @NotNull, @Size, etc.) -->
+		<dependency>
+			<groupId>jakarta.validation</groupId>
+			<artifactId>jakarta.validation-api</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- CHANGE 8: Add test dependencies if you want -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Compiler plugin with Lombok support -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.11.0</version>
+				<configuration>
+					<source>17</source>
+					<target>17</target>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+			<!-- CHANGE 9: REMOVE spring-boot-maven-plugin -->
+			<!-- Libraries don't need this plugin! -->
+			<!-- This plugin is for creating executable JARs, not libraries -->
+		</plugins>
+	</build>
+</project>
